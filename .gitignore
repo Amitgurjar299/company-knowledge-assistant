@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+target/
+.idea/
+.vscode/
+uploads/
+frontend/.streamlit/

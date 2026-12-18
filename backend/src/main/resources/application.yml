@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: company-knowledge-assistant
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/knowledge_assistant}
+    username: ${SPRING_DATASOURCE_USERNAME:cka_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:cka_secure_password_123}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+      password: ${SPRING_REDIS_PASSWORD:redis_secure_password_123}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000  # 1 hour in milliseconds
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:fallback_secret_key_change_in_production_must_be_long}
+    expiration: 86400000  # 24 hours in ms
+  upload:
+    dir: ${APP_UPLOAD_DIR:./uploads}
+  ai-service:
+    url: ${AI_SERVICE_URL:http://localhost:8000}
+    timeout: 120
+
+logging:
+  level:
+    com.company.knowledge: DEBUG
+    org.springframework.security: INFO
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
